@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Consulta tu Saldo Digital</title>
+    <style>
+        :root {
+            --primary: #4e73df;
+            --secondary: #1cc88a;
+            --danger: #e74a3b;
+            --warning: #f6c23e;
+            --light: #f8f9fc;
+            --dark: #5a5c69;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f8f9fc;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary), #224abe);
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+            border-radius: 0 0 10px 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            margin-bottom: 2rem;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .login-form {
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+        
+        input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+            transition: border 0.3s;
+        }
+        
+        input:focus {
+            border-color: var(--primary);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(78, 115, 223, 0.25);
+        }
+        
+        button {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 5px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background 0.3s;
+            width: 100%;
+            font-weight: 600;
+        }
+        
+        button:hover {
+            background-color: #2e59d9;
+        }
+        
+        .result {
+            display: none;
+            margin-top: 2rem;
+            animation: fadeIn 0.5s;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .student-info {
+            background: var(--light);
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+        }
+        
+        .balance-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+        
+        .balance-card {
+            background: white;
+            border-left: 4px solid var(--primary);
+            padding: 1.5rem;
+            border-radius: 5px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+        
+        .balance-card h3 {
+            font-size: 1rem;
+            color: var(--dark);
+            margin-bottom: 0.5rem;
+        }
+        
+        .balance-value {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+        
+        .logout-btn {
+            background-color: var(--dark);
+            max-width: 200px;
+            margin-top: 1.5rem;
+        }
+        
+        .error {
+            color: var(--danger);
+            background-color: #f8d7da;
+            border: 1px solid #f5c6cb;
+            padding: 12px;
+            border-radius: 5px;
+            margin-top: 1rem;
+            display: none;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 3rem;
+            padding: 1.5rem;
+            color: var(--dark);
+            border-top: 1px solid #e3e6f0;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 10px;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .balance-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>Consulta tu Saldo Digital</h1>
+            <p class="subtitle">Proyecto Financiero Escolar</p>
+        </div>
+    </header>
+    
+    <div class="container">
+        <div class="card login-form" id="loginSection">
+            <h2>Iniciar Sesión</h2>
+            <p>Ingresa tu usuario y contraseña para consultar tu saldo</p>
+            
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="username">Usuario:</label>
+                    <input type="text" id="username" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="password">Contraseña:</label>
+                    <input type="password" id="password" required>
+                </div>
+                
+                <button type="submit">Consultar Saldo</button>
+            </form>
+            
+            <div class="error" id="errorMessage">
+                Usuario o contraseña incorrectos. Por favor, intenta nuevamente.
+            </div>
+        </div>
+        
+        <div class="card result" id="resultSection">
+            <h2>Información de Saldo</h2>
+            
+            <div class="student-info">
+                <h3 id="studentName"></h3>
+                <p id="studentCourse"></p>
+            </div>
+            
+            <div class="balance-grid">
+                <div class="balance-card">
+                    <h3>Saldo Total</h3>
+                    <div class="balance-value" id="totalBalance">$0</div>
+                </div>
+                
+                <div class="balance-card">
+                    <h3>Último Saldo (25-07-2025)</h3>
+                    <div class="balance-value" id="lastBalance">$0</div>
+                </div>
+                
+                <div class="balance-card">
+                    <h3>Incentivos Tercer Periodo (05-09-2025)</h3>
+                    <div class="balance-value" id="thirdPeriod">$0</div>
+                </div>
+                
+                <div class="balance-card">
+                    <h3>Incentivos Cuarto Periodo (24-10-2025)</h3>
+                    <div class="balance-value" id="fourthPeriod">$0</div>
+                </div>
+                
+                <div class="balance-card">
+                    <h3>Incentivos Adicionales</h3>
+                    <div class="balance-value" id="additionalIncentives">$0</div>
+                </div>
+            </div>
+            
+            <button class="logout-btn" id="logoutBtn">Cerrar Sesión</button>
+        </div>
+    </div>
+    
+    <footer>
+        <div class="container">
+            <p>Proyecto Financiero Escolar - Consulta Virtual de Saldos</p>
+        </div>
+    </footer>
+
+    <script>
+        // Reemplaza esta URL con el enlace de tu Google Sheets publicado
+        const SHEET_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vRXQ-u1MH-brhN-byzvOCm6qXzKunIjDj1yKrwlCd5D2-lFjzafpR4gvloG9jE_dYiYd5f3R5Z5Dw_p/pub?gid=0&single=true&output=csv';
+        
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            
+            consultarSaldo(username, password);
+        });
+        
+        document.getElementById('logoutBtn').addEventListener('click', function() {
+            document.getElementById('loginSection').style.display = 'block';
+            document.getElementById('resultSection').style.display = 'none';
+            document.getElementById('loginForm').reset();
+            document.getElementById('errorMessage').style.display = 'none';
+        });
+        
+        function consultarSaldo(username, password) {
+            // Mostrar indicador de carga
+            const submitBtn = document.querySelector('#loginForm button');
+            const originalText = submitBtn.textContent;
+            submitBtn.textContent = 'Consultando...';
+            submitBtn.disabled = true;
+            
+            fetch(SHEET_URL)
+                .then(response => response.text())
+                .then(data => {
+                    const rows = data.split('\n');
+                    let studentFound = false;
+                    
+                    for (let i = 0; i < rows.length; i++) {
+                        const columns = rows[i].split(',');
+                        
+                        // Verificar si encontramos al estudiante
+                        if (columns[0] === username && columns[1] === password) {
+                            studentFound = true;
+                            
+                            // Mostrar información del estudiante
+                            document.getElementById('studentName').textContent = columns[2];
+                            document.getElementById('studentCourse').textContent = `Curso: ${columns[3]}`;
+                            
+                            // Mostrar saldos
+                            document.getElementById('totalBalance').textContent = `$${columns[4] || '0'}`;
+                            document.getElementById('lastBalance').textContent = `$${columns[5] || '0'}`;
+                            document.getElementById('thirdPeriod').textContent = `$${columns[6] || '0'}`;
+                            document.getElementById('fourthPeriod').textContent = `$${columns[7] || '0'}`;
+                            document.getElementById('additionalIncentives').textContent = `$${columns[8] || '0'}`;
+                            
+                            // Mostrar resultados y ocultar formulario
+                            document.getElementById('loginSection').style.display = 'none';
+                            document.getElementById('resultSection').style.display = 'block';
+                            document.getElementById('errorMessage').style.display = 'none';
+                            
+                            break;
+                        }
+                    }
+                    
+                    if (!studentFound) {
+                        document.getElementById('errorMessage').style.display = 'block';
+                    }
+                    
+                    // Restaurar botón
+                    submitBtn.textContent = originalText;
+                    submitBtn.disabled = false;
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    document.getElementById('errorMessage').textContent = 'Error al conectar con la base de datos. Intenta más tarde.';
+                    document.getElementById('errorMessage').style.display = 'block';
+                    
+                    // Restaurar botón
+                    submitBtn.textContent = originalText;
+                    submitBtn.disabled = false;
+                });
+        }
+    </script>
+</body>
+</html>
